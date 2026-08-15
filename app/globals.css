@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f8f7f4;
+  --ink: #1a1a1a;
+  --accent: #b45309;
+  --ink-faint: rgba(26, 26, 26, 0.08);
+  --ink-medium: rgba(26, 26, 26, 0.6);
+  --emerald: #065f46;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-cairo), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+}
+
+/* Typography styles */
+.font-display {
+  font-family: var(--font-cairo), serif;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.font-mono-data {
+  font-family: var(--font-space-mono), monospace, 'Courier New', Courier;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+.terminal-label {
+  font-family: var(--font-space-mono), monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-medium);
+  font-weight: 700;
+}
+
+/* Dot grid background on main terminal body */
+.terminal-grid-bg {
+  background-image: radial-gradient(rgba(26, 26, 26, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Card styling with subtle geometric cut */
+.terminal-card {
+  background: #ffffff;
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  position: relative;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.terminal-card:hover {
+  border-color: rgba(26, 26, 26, 0.2);
+}
+
+.terminal-card-cut::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, rgba(26, 26, 26, 0.08) 50%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Continuous smooth marquee ticker */
+@keyframes ticker-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-ticker-marquee {
+  display: flex;
+  width: max-content;
+  animation: ticker-marquee 30s linear infinite;
+}
+
+.animate-ticker-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f0ec;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d0c8;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b5b0a4;
+}
